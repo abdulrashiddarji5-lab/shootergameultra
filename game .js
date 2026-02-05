@@ -18,7 +18,7 @@ let paused = false;
 let gameOver = false;
 
 /* ---------- TIMER (PROPER INTERVAL) ---------- */
-let lastTimerTick = 0;
+let lastTimerTick = null;
 
 /* ---------- GUN ---------- */
 const gun = {
@@ -74,7 +74,22 @@ function shoot() {
 function update(timestamp) {
   if (!paused && !gameOver) {
     /* ---- TIMER (1 second interval) ---- */
-    if (timestamp - lastTimerTick >= 1000) {
+    if (lastTimerTick === null) {
+  lastTimerTick = timestamp;
+}
+
+if (timestamp - lastTimerTick >= 1000) {
+  timeLeft--;
+  lastTimerTick = timestamp;
+
+  if (timeLeft <= 0) {
+    timeLeft = 0;
+    gameOver = true;
+    document.getElementById("gameover").classList.remove("hidden");
+    document.getElementById("finalScore").innerText =
+      "Final Score: " + score;
+  }
+{
       timeLeft--;
       lastTimerTick = timestamp;
 
@@ -149,4 +164,4 @@ requestAnimationFrame(update);
 /* ---------- SERVICE WORKER ---------- */
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("service-worker.js");
-}
+    }
